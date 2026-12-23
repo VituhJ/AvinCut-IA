@@ -32,7 +32,7 @@ from .start_page import StartPage
 
 log = logging.getLogger("autocut.ui")
 VIDEO_FILTER = "Vídeos (*.mp4 *.mov *.mkv *.webm *.m4v *.avi *.ts *.mts *.wmv *.flv);;Todos os arquivos (*)"
-PROJECT_FILTER = "Projeto AutoCut (*.autocut)"
+PROJECT_FILTER = "Projeto AvinCut IA (*.autocut)"
 
 
 class Bridge(QObject):
@@ -476,7 +476,7 @@ class MainWindow(QMainWindow):
             if not Path(auto).exists():
                 database.close_session(pid)
                 continue
-            if ask(self, "Recuperar o projeto?", f"O AutoCut foi fechado inesperadamente com “{name}” aberto. As alterações foram guardadas.",
+            if ask(self, "Recuperar o projeto?", f"O AvinCut IA foi fechado inesperadamente com “{name}” aberto. As alterações foram guardadas.",
                    "Recuperar", "Descartar") == "yes":
                 try:
                     pr = project_store.load(Path(auto))

@@ -73,7 +73,7 @@ def _fetch(url: str, dest: Path, size: int, cancel: CancelToken | None, tick):
         have = dest.stat().st_size if dest.exists() else 0
         if have >= size:
             return
-        req = urllib.request.Request(url, headers={"User-Agent": "AutoCut", **({"Range": f"bytes={have}-"} if have else {})})
+        req = urllib.request.Request(url, headers={"User-Agent": "AvinCut-IA", **({"Range": f"bytes={have}-"} if have else {})})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 if have and r.status != 206:
@@ -129,7 +129,7 @@ def import_folder(folder: Path, cancel: CancelToken | None = None) -> str:
         raise AutocutError("A pasta escolhida não contém o arquivo model.bin.")
     m = next((m for m in manifest() if m["files"][0]["size"] == big.stat().st_size), None)
     if not m:
-        raise AutocutError("Este modelo não está na lista de modelos aceitos pelo AutoCut.")
+        raise AutocutError("Este modelo não está na lista de modelos aceitos pelo AvinCut IA.")
     tmp = paths.models_dir() / f".import-{m['key']}"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir()

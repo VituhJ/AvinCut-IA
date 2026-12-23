@@ -22,7 +22,7 @@ def main(stage: Path):
     src = paths.ffmpeg_dir()
     conf = subprocess.run([src / "ffmpeg.exe", "-hide_banner", "-version"], capture_output=True, text=True, check=True).stdout
     if "--enable-gpl" in conf or "--enable-nonfree" in conf:
-        sys.exit("ERRO: esta build do FFmpeg é GPL ou nonfree e não pode ser distribuída com o AutoCut.")
+        sys.exit("ERRO: esta build do FFmpeg é GPL ou nonfree e não pode ser distribuída com o AvinCut IA.")
     (stage / "ffmpeg").mkdir()
     for f in src.iterdir():
         if f.name != "ffplay.exe":
@@ -47,9 +47,9 @@ def main(stage: Path):
         print(f"{d.name} {d.version}: {n} arquivo(s) de licença")
     icon(stage / "autocut.ico")
     (stage / "version.txt").write_text(f"""VSVersionInfo(ffi=FixedFileInfo(filevers=(0,1,0,0), prodvers=(0,1,0,0), mask=0x3f, flags=0x2, OS=0x40004,
-fileType=0x1, subtype=0x0, date=(0,0)), kids=[StringFileInfo([StringTable('041604B0', [StringStruct('CompanyName','AutoCut'),
+fileType=0x1, subtype=0x0, date=(0,0)), kids=[StringFileInfo([StringTable('041604B0', [StringStruct('CompanyName','AvinCut IA'),
 StringStruct('FileDescription','{APP_NAME}'), StringStruct('FileVersion','{__version__}'), StringStruct('ProductName','{APP_NAME}'),
-StringStruct('ProductVersion','{__version__}'), StringStruct('LegalCopyright','AutoCut AI Studio')])]),
+StringStruct('ProductVersion','{__version__}'), StringStruct('LegalCopyright','AvinCut IA')])]),
 VarFileInfo([VarStruct('Translation',[1046,1200])])])""", "utf-8")
 
 

@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "autocut-ai-studio"
+name = "avincut-ia"
 version = "0.1.0b0"
-description = "Editor automático de vídeos para Windows, com processamento 100% local"
+description = "AvinCut IA: editor automático de vídeos para Windows, com processamento 100% local"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "PySide6-Essentials==6.12.1",
@@ -18,9 +18,11 @@ dependencies = [
 ]
 
 [project.scripts]
+avincut-cli = "autocut.cli:main"
 autocut-cli = "autocut.cli:main"
 
 [project.gui-scripts]
+avincut = "autocut.app:main"
 autocut = "autocut.app:main"
 
 [tool.setuptools.packages.find]

@@ -77,5 +77,5 @@ def face_model_path() -> Path:
 
 def worker_command() -> list[str]:
     if is_frozen():
-        return [str(Path(sys.executable).parent / "autocut-cli.exe")]
+        return [str(Path(sys.executable).parent / "avincut-cli.exe")]
     return [sys.executable, "-X", "utf8", "-m", "autocut.cli"]

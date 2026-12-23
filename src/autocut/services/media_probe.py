@@ -65,7 +65,7 @@ def probe(path: str | Path) -> MediaInfo:
     video = next((s for s in streams if s.get("codec_type") == "video"
                   and not s.get("disposition", {}).get("attached_pic")), None)
     if not video or not video.get("width"):
-        raise AutocutError(f"“{p.name}” não é um vídeo que o AutoCut consegue ler. "
+        raise AutocutError(f"“{p.name}” não é um vídeo que o AvinCut IA consegue ler. "
                            "Tente um arquivo MP4, MOV, MKV ou WebM.", err or out[:500])
     audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
     fmt = data.get("format", {})

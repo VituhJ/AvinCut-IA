@@ -89,7 +89,7 @@ def popen(args: Sequence[str], **kw) -> subprocess.Popen:
     try:
         return subprocess.Popen([str(a) for a in args], creationflags=NO_WINDOW, **kw)
     except FileNotFoundError as e:
-        raise AutocutError("Um componente do AutoCut não foi encontrado. Reinstale o aplicativo.",
+        raise AutocutError("Um componente do AvinCut IA não foi encontrado. Reinstale o aplicativo.",
                            f"{args[0]}: {e}") from e
 
 

@@ -1,4 +1,4 @@
-# PLAN — AutoCut AI Studio 0.1.0-beta
+# PLAN — AvinCut IA 0.1.0-beta
 
 ## Arquitetura
 ```

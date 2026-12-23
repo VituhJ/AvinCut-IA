@@ -68,7 +68,7 @@ class ModelDialog(Dialog):
         super().__init__(parent, "Modelo de transcrição", 500)
         self.choice = ""
         self.lay.addWidget(label("Falta o modelo que transcreve a fala", "h2"))
-        self.lay.addWidget(label("O AutoCut precisa baixá-lo uma única vez para criar legendas e entender o texto. Depois disso, tudo funciona "
+        self.lay.addWidget(label("O AvinCut IA precisa baixá-lo uma única vez para criar legendas e entender o texto. Depois disso, tudo funciona "
                                  "sem internet. Seus vídeos nunca saem deste computador.", "dim", True))
         self.group = QButtonGroup(self)
         self.items = model_manager.manifest()

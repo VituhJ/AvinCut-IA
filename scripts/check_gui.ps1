@@ -1,5 +1,5 @@
-﻿<# Abre o AutoCut.exe empacotado com um vídeo, aciona "Editar automaticamente" por acessibilidade e espera o fim.
-   Uso: check_gui.ps1 -Exe <AutoCut.exe> -Video <vídeo> -DataHome <pasta com o modelo instalado> #>
+﻿<# Abre o AvinCut.exe empacotado com um vídeo, aciona "Editar automaticamente" por acessibilidade e espera o fim.
+   Uso: check_gui.ps1 -Exe <AvinCut.exe> -Video <vídeo> -DataHome <pasta com o modelo instalado> #>
 param([string]$Exe, [string]$Video, [string]$DataHome)
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"; $env:AUTOCUT_HOME = $DataHome

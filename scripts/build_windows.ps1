@@ -15,13 +15,13 @@ function Invoke-Step([string]$name, [scriptblock]$cmd) {
 }
 Invoke-Step 'Preparar componentes' { & $py "$root\scripts\prepare_stage.py" $env:AUTOCUT_STAGE }
 Invoke-Step 'PyInstaller' { & $py -m PyInstaller --noconfirm --log-level WARN --distpath "$dev\dist" --workpath "$dev\build" "$root\packaging\autocut.spec" }
-Invoke-Step 'Conferir pacote' { & $py "$root\scripts\audit_package.py" "$dev\dist\AutoCut" }
+Invoke-Step 'Conferir pacote' { & $py "$root\scripts\audit_package.py" "$dev\dist\AvinCut" }
 if ($SkipInstaller) { return }
 $iscc = @("$dev\inno\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 não encontrado.' }
 $out = "$root\dist"
 New-Item -ItemType Directory -Force $out | Out-Null
-Invoke-Step 'Inno Setup' { & $iscc /Q "/DRoot=$root" "/DApp=$dev\dist\AutoCut" "/DStage=$env:AUTOCUT_STAGE" "/DOut=$out" "$root\packaging\autocut.iss" }
+Invoke-Step 'Inno Setup' { & $iscc /Q "/DRoot=$root" "/DApp=$dev\dist\AvinCut" "/DStage=$env:AUTOCUT_STAGE" "/DOut=$out" "$root\packaging\autocut.iss" }
 $setup = Get-ChildItem "$out\*Setup.exe" | Sort-Object LastWriteTime | Select-Object -Last 1
 $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
 [IO.File]::WriteAllText("$($setup.FullName).sha256", "$hash  $($setup.Name)`n")

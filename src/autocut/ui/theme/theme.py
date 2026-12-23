@@ -1,14 +1,14 @@
-"""Identidade visual original do AutoCut: grafite quente, cobre como ação, uma cor por faixa."""
+"""Identidade AvinCut IA: azul noite, turquesa e marca de corte em A."""
 from functools import lru_cache
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPalette, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
-BG, PANEL, CTRL, HOVER, LINE = "#131417", "#1A1C20", "#25282E", "#2F333B", "#2E3138"
-TEXT, DIM, FAINT = "#ECE9E4", "#A3A6AD", "#6D717A"
-ACCENT, ACCENT_HI, ON_ACCENT = "#E58F58", "#F2A675", "#1D120A"
-VIDEO, AUDIO, CAPTION = "#4E6A8F", "#4C9A8E", "#8D7AB8"
+BG, PANEL, CTRL, HOVER, LINE = "#0C1320", "#111D2B", "#1C2B3A", "#263C4B", "#314454"
+TEXT, DIM, FAINT = "#EDF8F8", "#A9C0C8", "#718C98"
+ACCENT, ACCENT_HI, ON_ACCENT = "#38D9CA", "#75F0DF", "#062923"
+VIDEO, AUDIO, CAPTION = "#5589C9", "#38B8A8", "#A28BD8"
 OK, WARN, BAD = "#7DBE8A", "#E3B85B", "#E0685F"
 
 _S = 'fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
@@ -56,7 +56,7 @@ def icon(name: str, color: str = TEXT) -> QIcon:
 
 
 def logo(p: QPainter, r: QRectF):
-    """Marca: uma faixa de vídeo cortada e deslocada."""
+    """Marca: um A formado por duas faixas separadas por um corte."""
     p.save()
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     p.setPen(Qt.PenStyle.NoPen)
@@ -66,9 +66,11 @@ def logo(p: QPainter, r: QRectF):
     from PySide6.QtCore import QPointF
     from PySide6.QtGui import QPolygonF
     p.setBrush(QColor(ACCENT))
-    p.drawPolygon(QPolygonF([QPointF(2, 5), QPointF(13.5, 5), QPointF(8.5, 15.5), QPointF(2, 15.5)]))
+    p.drawPolygon(QPolygonF([QPointF(2, 20), QPointF(10.5, 3), QPointF(14.2, 3), QPointF(7.2, 20)]))
     p.setBrush(QColor(TEXT))
-    p.drawPolygon(QPolygonF([QPointF(15.5, 8.5), QPointF(22, 8.5), QPointF(22, 19), QPointF(10.5, 19)]))
+    p.drawPolygon(QPolygonF([QPointF(14.8, 4.2), QPointF(22, 20), QPointF(17.2, 20), QPointF(12.4, 9.6)]))
+    p.setBrush(QColor(ACCENT_HI))
+    p.drawPolygon(QPolygonF([QPointF(8.7, 14), QPointF(16.8, 14), QPointF(18.1, 17), QPointF(7.2, 17)]))
     p.restore()
 
 
@@ -79,7 +81,7 @@ def app_icon() -> QIcon:
         px.fill(Qt.GlobalColor.transparent)
         p = QPainter(px)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor("#1F2126"))
+        p.setBrush(QColor(BG))
         p.setPen(Qt.PenStyle.NoPen)
         p.drawRoundedRect(QRectF(0, 0, n, n), n * .2, n * .2)
         logo(p, QRectF(n * .14, n * .14, n * .72, n * .72))
@@ -114,13 +116,13 @@ QToolButton[flat="true"]:focus {{ border: 1px solid {ACCENT}; }}
 QPushButton[primary="true"] {{ background: {ACCENT}; color: {ON_ACCENT}; border: 1px solid {ACCENT}; font-weight: 600; }}
 QPushButton[primary="true"]:hover {{ background: {ACCENT_HI}; }}
 QPushButton[primary="true"]:focus {{ border: 2px solid {TEXT}; }}
-QPushButton[primary="true"]:disabled {{ background: #4A3A30; color: #9C8878; border-color: #4A3A30; }}
+QPushButton[primary="true"]:disabled {{ background: #254343; color: #8AAEAA; border-color: #254343; }}
 QPushButton[seg="true"] {{ border-radius: 0; padding: 5px 10px; background: {BG}; color: {DIM}; }}
 QPushButton[seg="true"]:checked {{ background: {HOVER}; color: {TEXT}; font-weight: 600; }}
 QPushButton[seg="true"]:focus {{ border: 1px solid {ACCENT}; }}
 QPushButton[preset="true"] {{ background: {BG}; padding: 6px 4px; }}
 QPushButton[preset="true"]:hover {{ background: {CTRL}; }}
-QPushButton[preset="true"]:checked {{ background: #3A2C22; border: 1px solid {ACCENT}; color: {ACCENT_HI}; font-weight: 600; }}
+QPushButton[preset="true"]:checked {{ background: #193E43; border: 1px solid {ACCENT}; color: {ACCENT_HI}; font-weight: 600; }}
 QPushButton[preset="true"]:focus {{ border: 1px solid {ACCENT_HI}; }}
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit {{ background: {BG}; border: 1px solid {LINE};
   border-radius: 5px; padding: 4px 7px; selection-background-color: {ACCENT}; selection-color: {ON_ACCENT}; }}

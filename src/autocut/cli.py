@@ -118,7 +118,7 @@ def _edit(a) -> int:
 
 def main(argv=None) -> int:
     _utf8()
-    ap = argparse.ArgumentParser(prog="autocut-cli", description=f"{APP_NAME} {__version__}: edição automática local")
+    ap = argparse.ArgumentParser(prog="avincut-cli", description=f"{APP_NAME} {__version__}: edição automática local")
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("probe", help="mostra os dados de um vídeo")

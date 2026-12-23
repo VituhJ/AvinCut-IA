@@ -1,4 +1,4 @@
-﻿<# Abre o AutoCut a partir do código. Argumentos extras vão para o app. #>
+﻿<# Abre o AvinCut IA a partir do código. Argumentos extras vão para o app. #>
 $root = Split-Path $PSScriptRoot -Parent
 $dev = if ($env:AUTOCUT_DEV) { $env:AUTOCUT_DEV } else { "$env:USERPROFILE\.autocut-dev" }
 $env:PYTHONPATH = "$root\src"

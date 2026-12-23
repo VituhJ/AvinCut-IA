@@ -40,8 +40,8 @@ def analyse(script):
 
 gui, cli = analyse("launcher_gui.py"), analyse("launcher_cli.py")
 common = dict(exclude_binaries=True, upx=False, icon=str(STAGE / "autocut.ico"), version=str(STAGE / "version.txt"))
-exe_gui = EXE(PYZ(gui.pure), gui.scripts, [], name="AutoCut", console=False, **common)
-exe_cli = EXE(PYZ(cli.pure), cli.scripts, [], name="autocut-cli", console=True, **common)
+exe_gui = EXE(PYZ(gui.pure), gui.scripts, [], name="AvinCut", console=False, **common)
+exe_cli = EXE(PYZ(cli.pure), cli.scripts, [], name="avincut-cli", console=True, **common)
 # O FFmpeg entra como dado: assim o PyInstaller não mistura as DLLs dele com as do Qt.
 coll = COLLECT(exe_gui, exe_cli, gui.binaries, gui.datas, cli.binaries, cli.datas, [(f"ffmpeg/{Path(s).name}", s, "DATA") for s, _ in BINS],
-               upx=False, name="AutoCut")
+               upx=False, name="AvinCut")

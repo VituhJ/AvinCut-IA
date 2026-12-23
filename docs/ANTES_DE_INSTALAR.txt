@@ -1,4 +1,4 @@
-AutoCut AI Studio 0.1.0-beta
+AvinCut IA 0.1.0-beta
 
 Esta é uma versão de teste.
 

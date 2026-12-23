@@ -1,4 +1,4 @@
-# AutoCut AI Studio — guia para agentes
+# AvinCut IA — guia para agentes
 
 Editor automático de vídeos para Windows (PySide6 + FFmpeg + Whisper local). Interface e documentos em PT-BR.
 

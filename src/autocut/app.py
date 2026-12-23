@@ -33,7 +33,7 @@ def main() -> int:
     lock = QLockFile(str(paths.data_root() / "app.lock"))
     lock.setStaleLockTime(0)
     if not lock.tryLock(200):
-        QMessageBox.information(None, APP_NAME, "O AutoCut já está aberto.")
+        QMessageBox.information(None, APP_NAME, "O AvinCut IA já está aberto.")
         return 0
     cache.sweep_tmp()
     w = MainWindow()

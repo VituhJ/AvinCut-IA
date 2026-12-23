@@ -41,7 +41,7 @@ def load(path: Path) -> Project:
     except FileNotFoundError as e:
         raise AutocutError(f"O projeto “{p.name}” não existe mais nesse local.", str(e)) from e
     except (ValueError, KeyError, TypeError, AttributeError, OSError) as e:
-        raise AutocutError(f"“{p.name}” não é um projeto válido do AutoCut ou está danificado.", repr(e)) from e
+        raise AutocutError(f"“{p.name}” não é um projeto válido do AvinCut IA ou está danificado.", repr(e)) from e
 
 
 def autosave_path(project: Project) -> Path:

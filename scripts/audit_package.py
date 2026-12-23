@@ -10,7 +10,7 @@ files = [f for f in app.rglob("*") if f.is_file()]
 names = {f.name.lower() for f in files}
 bad = [f for f in files if any(k in f.name.lower() for k in ("x264", "x265", "cudnn", "opencv_videoio_ffmpeg", "ffplay"))
        or any(p.lower() in ("av", "av.libs", "huggingface_hub", "pil") for p in f.relative_to(app).parts)]
-need = ["autocut.exe", "autocut-cli.exe", "ffmpeg.exe", "ffprobe.exe", "face_detection_yunet_2023mar.onnx", "manifest.json",
+need = ["avincut.exe", "avincut-cli.exe", "ffmpeg.exe", "ffprobe.exe", "face_detection_yunet_2023mar.onnx", "manifest.json",
         "third_party_notices.txt", "silero_vad_v6.onnx", "gpl-3.0.txt", "lgpl-3.0.txt", "check.svg", "qwindows.dll"]
 missing = [n for n in need if n not in names]
 secret = [f for f in files if f.suffix in (".env", ".pem", ".key")]
