@@ -1,4 +1,4 @@
-AvinCut IA 0.1.1-beta
+AvinCut IA 0.1.2-beta
 
 Esta é uma versão de teste.
 

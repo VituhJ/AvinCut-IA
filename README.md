@@ -1,6 +1,6 @@
 ![AvinCut IA](assets/avincut-ia.png)
 
-# AvinCut IA 0.1.1-beta
+# AvinCut IA 0.1.2-beta
 
 Editor automático de vídeos para Windows 10/11 x64. Você importa um vídeo, escolhe um estilo e clica em **Editar automaticamente**. O app corta pausas, escolhe trechos para Shorts, cria legendas, aplica zoom e enquadramento, ajusta o som e exporta em MP4. Tudo pode ser corrigido na timeline antes de exportar.
 
@@ -9,10 +9,10 @@ O processamento acontece no seu computador: nenhum vídeo, áudio ou transcriç�
 ## Instalar
 Baixe o instalador e o arquivo de conferência na [página de versões](https://github.com/VituhJ/AvinCut-IA/releases) ou gere o pacote pela seção **Desenvolver**.
 
-1. Abra `dist\AvinCut-IA-0.1.1-beta-Setup.exe`. Não precisa de administrador.
+1. Abra `dist\AvinCut-IA-0.1.2-beta-Setup.exe`. Não precisa de administrador.
 2. O instalador **não tem assinatura digital**, então o Windows pode avisar sobre editor desconhecido. Antes de abrir, compare o SHA-256 com o do arquivo `.sha256`:
    ```powershell
-   Get-FileHash .\dist\AvinCut-IA-0.1.1-beta-Setup.exe
+   Get-FileHash .\dist\AvinCut-IA-0.1.2-beta-Setup.exe
    ```
    Se for diferente, não instale. Não é preciso desativar o antivírus.
 3. Na primeira edição o app oferece baixar o modelo de transcrição e mostra o tamanho. Só baixa se você aceitar, e confere cada arquivo por SHA-256. Depois disso a edição funciona sem internet.
