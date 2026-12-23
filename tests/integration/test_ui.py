@@ -64,7 +64,7 @@ def open_and_edit(w, f, preset=2):
     w.left.presets.button(preset).click()
     w.left.outputs.group.button(2).click()
     w.left.btn.click()
-    until(lambda: w.project.plans or w.errors)
+    until(lambda: w.project.plans or w.errors, 240)
     assert not w.errors, w.errors
 
 

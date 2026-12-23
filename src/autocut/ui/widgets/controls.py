@@ -51,6 +51,7 @@ def scroll(w: QWidget) -> QScrollArea:
     s.setWidgetResizable(True)
     s.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     s.setWidget(w)
+    s.setMinimumWidth(w.minimumSizeHint().width() + 10)      # reserva o espaço da barra vertical
     return s
 
 

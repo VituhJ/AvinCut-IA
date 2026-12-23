@@ -1,0 +1,12 @@
+AutoCut AI Studio 0.1.0-beta
+
+Esta é uma versão de teste.
+
+- Todo o processamento acontece neste computador. Seus vídeos não são enviados.
+- Na primeira edição, o aplicativo oferece baixar um modelo gratuito de
+  transcrição (de 78 MB a 1,6 GB). Só baixa se você aceitar.
+- Este instalador ainda não tem assinatura digital, por isso o Windows pode
+  mostrar um aviso de editor desconhecido. Confira se o SHA-256 do arquivo é
+  igual ao publicado junto com o instalador. Se for diferente, não instale.
+  Não é preciso desativar o antivírus nem qualquer proteção do Windows.
+- A desinstalação não apaga vídeos, projetos nem exportações.
