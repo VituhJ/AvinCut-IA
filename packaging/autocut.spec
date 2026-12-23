@@ -11,7 +11,7 @@ EXCLUDES = ["av", "huggingface_hub", "hf_xet", "httpx2", "httpcore2", "tkinter",
             "matplotlib", "scipy", "pandas", "torch", "IPython", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtWebEngineCore",
             "PySide6.QtPdf", "PySide6.Qt3DCore", "PySide6.QtCharts", "sympy", "onnxruntime.quantization", "onnxruntime.tools",
             "onnxruntime.transformers", "ctranslate2.converters"]
-DATAS = [(str(ROOT / "assets" / "check.svg"), "assets"), (str(STAGE / "face_detection_yunet_2023mar.onnx"), "assets"),
+DATAS = [(str(ROOT / "assets" / "avincut-ia.png"), "assets"), (str(ROOT / "assets" / "check.svg"), "assets"), (str(STAGE / "face_detection_yunet_2023mar.onnx"), "assets"),
          (str(ROOT / "models" / "manifest.json"), "models"), (str(ROOT / "THIRD_PARTY_NOTICES.txt"), "."),
          (str(STAGE / "licenses"), "licenses"), *collect_data_files("faster_whisper")]
 BINS = [(str(f), "ffmpeg") for f in (STAGE / "ffmpeg").iterdir()]

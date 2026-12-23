@@ -159,7 +159,10 @@ class LeftPanel(QWidget):
             lay.addWidget(row(name, s, tip))
             return s
         lay.addWidget(label("Cortes", "h3"))
-        self.silence = sw("Remover pausas", "remove_silence", "Desligue quando o silêncio faz parte da narrativa.")
+        self.silence = Combo([("all", "Cortar pausas"), ("edges", "Aparar só início e fim"), ("off", "Manter pausas")])
+        self.silence.setAccessibleName("Pausas")
+        self.silence.picked.connect(lambda v: self._set(remove_silence=v != "off", trim_edges_only=v == "edges"))
+        lay.addWidget(stacked("Pausas", self.silence))
         self.pause = ValueSlider(0.2, 6, 0.05, sec, 0.7)
         self.pause.changed.connect(lambda v: self._set(min_pause_ms=round(v * 1000)))
         lay.addWidget(stacked("Cortar pausas maiores que", self.pause))
@@ -310,6 +313,7 @@ class LeftPanel(QWidget):
             setattr(self.st, k, None)
         if not keep_output:
             self.st.outputs = None
+        self.st.trim_edges_only = False
         self.st.remove_silence = True
         self.load(self.st)
         self.settings_changed.emit()
@@ -322,7 +326,7 @@ class LeftPanel(QWidget):
         self.hint.setText(p.hint)
         self.intensity.set(st.intensity)
         self.outputs.set(p.outputs)
-        self.silence.setChecked(st.remove_silence)
+        self.silence.set("off" if not st.remove_silence else "edges" if st.trim_edges_only else "all")
         self.pause.set(p.min_pause_ms / 1000)
         self.before.set(p.pad_before_ms / 1000)
         self.after.set(p.pad_after_ms / 1000)

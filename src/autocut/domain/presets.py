@@ -91,6 +91,7 @@ class EditSettings:
     model: str = "small"
     performance: str = "equilibrado"    # economico | equilibrado | rapido
     encoder: str = "auto"
+    trim_edges_only: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)

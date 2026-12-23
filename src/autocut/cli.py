@@ -94,7 +94,8 @@ def _edit(a) -> int:
         preset=a.preset, intensity=a.intensity, outputs=a.outputs, model=a.model, language=a.language, resolution=a.res,
         quality=a.quality, aspect=a.aspect, shorts_count=a.shorts, shorts_min_ms=a.min * 1000, shorts_max_ms=a.max * 1000,
         target_ms=a.target * 1000, performance=a.perf, music_path=a.music, encoder=a.encoder,
-        remove_silence=not a.keep_silence, captions=False if a.no_captions else None, zoom=False if a.no_zoom else None,
+        remove_silence=not a.keep_silence, trim_edges_only=a.trim_edges_only,
+        captions=False if a.no_captions else None, zoom=False if a.no_zoom else None,
         transitions=True if a.transitions else None, denoise=True if a.denoise else None).items()})
     cancel, rep = CancelToken(), job_manager.Reporter(_bar)
     r = job_manager.auto_edit(m, st, cancel, rep)
@@ -145,7 +146,10 @@ def main(argv=None) -> int:
     s.add_argument("--perf", default="equilibrado", choices=["economico", "equilibrado", "rapido"])
     s.add_argument("--music", default="")
     s.add_argument("--encoder", default="auto")
-    for f in ("keep-silence", "no-captions", "no-zoom", "transitions", "denoise", "srt", "ass", "plan-only"):
+    pauses = s.add_mutually_exclusive_group()
+    pauses.add_argument("--keep-silence", action="store_true", help="preserva as pausas")
+    pauses.add_argument("--trim-edges-only", action="store_true", help="apara apenas as pausas das extremidades")
+    for f in ("no-captions", "no-zoom", "transitions", "denoise", "srt", "ass", "plan-only"):
         s.add_argument(f"--{f}", action="store_true")
     s = sub.add_parser("export", help="exporta os planos de um projeto .autocut")
     s.add_argument("project")

@@ -1,23 +1,13 @@
 from pathlib import Path
 
-from PySide6.QtCore import QRectF, Qt, Signal
-from PySide6.QtGui import QPainter
-from PySide6.QtWidgets import QHBoxLayout, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
 
 from ... import APP_NAME, __version__
 from ...infrastructure import database
 from ...services import model_manager
 from ..theme import theme as T
 from ..widgets.controls import button, label
-
-
-class Mark(QWidget):
-    def __init__(self, size: int):
-        super().__init__()
-        self.setFixedSize(size, size)
-
-    def paintEvent(self, _):
-        T.logo(QPainter(self), QRectF(self.rect()))
 
 
 class StartPage(QWidget):
@@ -39,9 +29,12 @@ class StartPage(QWidget):
         l = QVBoxLayout(left)
         l.setContentsMargins(40, 44, 40, 28)
         l.setSpacing(12)
-        l.addWidget(Mark(52))
-        l.addSpacing(6)
-        l.addWidget(label(APP_NAME, "h1"))
+        brand = QLabel()
+        brand.setAccessibleName(APP_NAME)
+        banner = T.brand_art().scaledToWidth(640, Qt.TransformationMode.SmoothTransformation)
+        banner.setDevicePixelRatio(2)
+        brand.setPixmap(banner)
+        l.addWidget(brand)
         l.addWidget(label("Importe a gravação bruta, escolha um perfil e receba o vídeo editado para revisar.", "dim", True))
         l.addSpacing(14)
         b = button("Novo projeto", self.new.emit, True, "plus")

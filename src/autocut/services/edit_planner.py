@@ -76,17 +76,18 @@ def keep_intervals(an: dict, p: Preset, duration: int, notes: list[str] | None =
     return [r for r in res if r[1] - r[0] >= 100] or whole
 
 
-def snap_scenes(iv: list[list[int]], scenes: list[int], speech: list[list[int]], reach: int = 300) -> list[list[int]]:
+def snap_scenes(iv: list[list[int]], scenes: list[int], speech: list[list[int]], reach: int = 300, duration: int | None = None) -> list[list[int]]:
     """Evita quadros soltos da cena vizinha: leva a borda até o corte de cena próximo, sem tocar na fala."""
     out = []
     for a, b in iv:
-        for s in scenes:
-            if a < s <= a + reach and s < b and not any(x < s and y > a for x, y in speech):
-                a = s
-            elif b - reach <= s < b and s > a and not any(x < b and y > s for x, y in speech):
-                b = s
-        if b - a >= 100:
-            out.append([a, b])
+        # Só mova uma borda até a cena mais próxima, dentro do alcance original.
+        left = min((s for s in scenes if a < s <= a + reach), default=a) if a else a
+        right = max((s for s in scenes if b - reach <= s < b), default=b) if b != duration else b
+        if any(x < left and y > a for x, y in speech):
+            left = a
+        if any(x < b and y > right for x, y in speech):
+            right = b
+        out.append([left, right] if right - left >= 100 else [a, b])
     return out
 
 
@@ -242,7 +243,11 @@ def make_plans(an: dict, m: MediaInfo, st: EditSettings) -> tuple[list[EditPlan]
     notes: list[str] = []
     d = m.duration_ms
     speech = speech_intervals(an)
-    keep = snap_scenes(keep_intervals(an, p, d, notes), an.get("scenes", []), speech)
+    keep = keep_intervals(an, p, d, notes)
+    if st.trim_edges_only:
+        keep = [[keep[0][0], keep[-1][1]]]
+    if keep != [[0, d]]:
+        keep = snap_scenes(keep, an.get("scenes", []), speech, duration=d)
     plans: list[EditPlan] = []
     if p.outputs in ("completo", "ambos"):
         iv = _fit_target(keep, an, st.target_ms, p.weights)

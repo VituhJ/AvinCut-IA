@@ -1,3 +1,5 @@
+![AvinCut IA](assets/avincut-ia.png)
+
 # AvinCut IA 0.1.0-beta
 
 Editor automático de vídeos para Windows 10/11 x64. Você importa um vídeo, escolhe um estilo e clica em **Editar automaticamente**. O app corta pausas, escolhe trechos para Shorts, cria legendas, aplica zoom e enquadramento, ajusta o som e exporta em MP4. Tudo pode ser corrigido na timeline antes de exportar.
@@ -5,7 +7,7 @@ Editor automático de vídeos para Windows 10/11 x64. Você importa um vídeo, e
 O processamento acontece no seu computador: nenhum vídeo, áudio ou transcrição é enviado. Não há conta, assinatura nem telemetria.
 
 ## Instalar
-Gere o instalador com o comando da seção **Desenvolver e empacotar** abaixo. O executável em `dist/` é um artefato local e não faz parte do repositório.
+Gere o instalador com o comando da seção **Desenvolver** abaixo. O executável em `dist/` é um artefato local e não faz parte do repositório.
 
 1. Abra `dist\AvinCut-IA-0.1.0-beta-Setup.exe`. Não precisa de administrador.
 2. O instalador **não tem assinatura digital**, então o Windows pode avisar sobre editor desconhecido. Antes de abrir, compare o SHA-256 com o do arquivo `.sha256`:
@@ -31,7 +33,7 @@ Sem modelo o app ainda edita, mas sem legendas e com escolha de trechos menos pr
 ## Usar
 1. **Importar:** botão ou arrastar e soltar (MP4, MOV, MKV, WebM, AVI e outros que o FFmpeg lê).
 2. **Estilo:** Padrão, Gaming, Podcast, Vlog, Shorts ou Cinematográfico. Escolha se quer vídeo completo, Shorts ou ambos.
-3. **Editar automaticamente.** A aba Clipes mostra cada Short com nota e motivos.
+3. Em **Ajustes → Pausas**, escolha **Aparar só início e fim** para manter as pausas internas de uma entrevista ou aula. Clique em **Editar automaticamente**. A aba Clipes mostra cada Short com nota e motivos.
 4. **Ajustar:** cortar, juntar, excluir trechos, corrigir legendas, trocar enquadramento, zoom e música. A prévia mostra o resultado na hora.
 5. **Exportar** em 720p ou 1080p. O arquivo pronto é aberto e conferido (duração, resolução, vídeo e áudio) antes de ser entregue. Nada existente é sobrescrito.
 

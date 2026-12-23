@@ -181,3 +181,20 @@ def test_snap_to_scene_without_touching_speech():
     f = edit_planner.snap_scenes
     assert f([[1000, 5000]], [1080, 4900], [[1200, 4800]]) == [[1080, 4900]]
     assert f([[1000, 5000]], [1300], [[1200, 4800]]) == [[1000, 5000]]
+
+
+
+def test_trim_edges_retains_internal_pauses_and_saved_choice():
+    st = EditSettings.from_dict(EditSettings(outputs="completo", trim_edges_only=True).to_dict())
+    an, m = analysis(), media()
+    plan = edit_planner.make_plans(an, m, st)[0][0]
+    assert len(plan.segments) == 1
+    segment = plan.segments[0]
+    assert 0 < segment.src_in < an["speech"][0][0]
+    assert an["speech"][-1][1] < segment.src_out < m.duration_ms
+
+
+def test_nearby_scene_changes_cannot_chain_or_erase_clip():
+    snap = edit_planner.snap_scenes
+    assert snap([[1000, 5000]], [1100, 1300, 1550], []) == [[1100, 5000]]
+    assert snap([[1000, 1250]], [1100, 1130], []) == [[1000, 1250]]
