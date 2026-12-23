@@ -39,7 +39,7 @@ A prévia e a exportação usam as MESMAS classes; só mudam a fonte (proxy/orig
 - Codec H.264/AAC: patentes (MPEG LA/Via LA) exigem avaliação jurídica antes da venda.
 - Windows "N" não tem Media Foundation: fallback `libopenh264`.
 - Instalador sem assinatura digital: alerta do SmartScreen.
-- Sem máquina Windows limpa disponível no desenvolvimento: ver TEST_REPORT.md.
+- Sem máquina Windows limpa disponível: pendente, ver TEST_REPORT.md.
 
 ## Dependências
 Travadas em `requirements.lock`. Ambiente em `%USERPROFILE%\.autocut-dev` (fora do OneDrive).

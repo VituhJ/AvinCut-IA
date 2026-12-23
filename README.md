@@ -20,6 +20,8 @@ O processamento acontece no seu computador: nenhum vídeo, áudio ou transcriç�
 | **Recomendado** | 486 MB | 6 GB |
 | Alta precisão | 1,6 GB | 10 GB |
 
+Com 8 GB de RAM, prefira o modelo Leve em vídeos longos: 21 minutos com o modelo Recomendado chegaram a 4,1 GB nos testes.
+
 Sem modelo o app ainda edita, mas sem legendas e com escolha de trechos menos precisa.
 
 **Remover:** Configurações do Windows → Aplicativos → AutoCut AI Studio. O desinstalador pergunta se deve apagar também modelos, cache e preferências (`%LOCALAPPDATA%\AutoCutAIStudio`). Vídeos, projetos e exportações nunca são apagados.
