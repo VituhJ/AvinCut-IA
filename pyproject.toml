@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autocut-ai-studio"
+version = "0.1.0b0"
+description = "Editor automático de vídeos para Windows, com processamento 100% local"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "PySide6-Essentials==6.12.1",
+  "PySide6-Addons==6.12.1",
+  "numpy==2.5.5",
+  "opencv-python-headless==5.1.0.95",
+  "onnxruntime==1.32.0",
+  "ctranslate2==4.9.4",
+  "faster-whisper==1.2.1",
+]
+
+[project.scripts]
+autocut-cli = "autocut.cli:main"
+
+[project.gui-scripts]
+autocut = "autocut.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["asr: usa o modelo de transcrição real", "slow: demora mais de 20 s"]
