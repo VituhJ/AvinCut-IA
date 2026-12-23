@@ -76,6 +76,20 @@ def keep_intervals(an: dict, p: Preset, duration: int, notes: list[str] | None =
     return [r for r in res if r[1] - r[0] >= 100] or whole
 
 
+def snap_scenes(iv: list[list[int]], scenes: list[int], speech: list[list[int]], reach: int = 300) -> list[list[int]]:
+    """Evita quadros soltos da cena vizinha: leva a borda até o corte de cena próximo, sem tocar na fala."""
+    out = []
+    for a, b in iv:
+        for s in scenes:
+            if a < s <= a + reach and s < b and not any(x < s and y > a for x, y in speech):
+                a = s
+            elif b - reach <= s < b and s > a and not any(x < b and y > s for x, y in speech):
+                b = s
+        if b - a >= 100:
+            out.append([a, b])
+    return out
+
+
 def _clip(iv: list[list[int]], a: int, b: int) -> list[list[int]]:
     return [[max(a, x), min(b, y)] for x, y in iv if min(b, y) - max(a, x) >= 100]
 
@@ -227,7 +241,8 @@ def make_plans(an: dict, m: MediaInfo, st: EditSettings) -> tuple[list[EditPlan]
     p = st.resolved()
     notes: list[str] = []
     d = m.duration_ms
-    keep = keep_intervals(an, p, d, notes)
+    speech = speech_intervals(an)
+    keep = snap_scenes(keep_intervals(an, p, d, notes), an.get("scenes", []), speech)
     plans: list[EditPlan] = []
     if p.outputs in ("completo", "ambos"):
         iv = _fit_target(keep, an, st.target_ms, p.weights)
@@ -247,7 +262,7 @@ def make_plans(an: dict, m: MediaInfo, st: EditSettings) -> tuple[list[EditPlan]
             def kept(a, b):
                 return int(np.maximum(0, np.minimum(arr[:, 1], b) - np.maximum(arr[:, 0], a)).sum())
             for i, c in enumerate(candidates(an, d, p.weights, lo, hi, st.shorts_count, kept), 1):
-                iv = _clip(keep, c["start"], c["end"])
+                iv = snap_scenes(_clip(keep, c["start"], c["end"]), an.get("scenes", []), speech)
                 if not iv:
                     continue
                 n = []

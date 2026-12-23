@@ -175,3 +175,9 @@ def test_fps_and_sizes():
     assert project_fps(F(120), F(120))[0] == 60
     assert project_fps(F(13), F(30)) == (F(30), True)
     assert output_size("9:16", 720) == (720, 1280) and output_size("1:1", 1080) == (1080, 1080)
+
+
+def test_snap_to_scene_without_touching_speech():
+    f = edit_planner.snap_scenes
+    assert f([[1000, 5000]], [1080, 4900], [[1200, 4800]]) == [[1080, 4900]]
+    assert f([[1000, 5000]], [1300], [[1200, 4800]]) == [[1000, 5000]]

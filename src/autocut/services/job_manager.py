@@ -124,6 +124,14 @@ def auto_edit(m: MediaInfo, st: EditSettings, cancel: CancelToken, rep: Reporter
     an = analyze(m, st, cancel, rep)
     tick = rep.stage(JobState.EDITING, "Montando a edição", 0.95, 1.0)
     plans, plan_notes = edit_planner.make_plans(an, m, st)
+    if any(p.audio.denoise for p in plans):
+        try:
+            media_prepare.denoised_audio(m, cancel)
+        except AutocutError as e:
+            log.error("%s | %s", e.message, e.detail)
+            for p in plans:
+                p.audio.denoise = False
+            plan_notes.append("A redução de ruído falhou e foi desligada.")
     tick(1.0)
     report = {"notes": list(dict.fromkeys(an["notes"] + plan_notes)), "timing": an["timing"], "seconds": round(time.time() - t, 1),
               "language": an.get("language", ""), "speech_ms": sum(b - a for a, b in an["speech"]),

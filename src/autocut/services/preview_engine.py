@@ -92,7 +92,9 @@ class SegmentReader:
 
 class FrameStream:
     def __init__(self, plan: EditPlan, media: MediaInfo, size: tuple[int, int] | None = None, start_frame: int = 0,
-                 proxy: bool = False, cancel: CancelToken | None = None, lenient: bool = False):
+                 proxy: bool = False, cancel: CancelToken | None = None, lenient: bool = False,
+                 ahead: bool = True):
+        self.ahead = ahead
         self.plan, self.media, self.tl = plan, media, Timeline(plan)
         self.comp = Compositor(plan, media, size)
         self.proxy, self.cancel, self.lenient = proxy, cancel, lenient
@@ -119,7 +121,9 @@ class FrameStream:
 
     def _prefetch(self):
         horizon = self.f + round(self.tl.fps * 2)
-        for i in range(self.cur, min(self.cur + 4, len(self.ranges))):
+        for i in range(self.cur, min(self.cur + (4 if self.ahead else 2), len(self.ranges))):
+            if not self.ahead and i > self.cur and self.ranges[i][0] > self.f:
+                break                        # busca com a prévia parada: só o necessário
             if i not in self.readers and (i <= self.cur + 1 or self.ranges[i][0] < horizon):
                 self._open(i)
 
@@ -172,6 +176,9 @@ class FrameStream:
         self.f += 1
 
     def close(self):
+        for r in self.readers.values():
+            r.stop = True
+            kill(r.p)
         for r in self.readers.values():
             r.close()
         self.readers.clear()

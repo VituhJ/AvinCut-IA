@@ -39,7 +39,7 @@ PRESETS: dict[str, Preset] = {p.key: p for p in [
            zoom_scale=1.18, zoom_every_ms=7000, zoom_len_ms=1300, caption_style="gaming",
            no_face="center",
            weights=dict(gancho=0.6, fala=0.5, energia=1.4, movimento=1.2, cenas=0.6, final=0.5, inicio=0.5)),
-    Preset("podcast", "Podcast / Entrevista", "Frases completas, voz clara e pessoas enquadradas.",
+    Preset("podcast", "Podcast", "Para podcasts e entrevistas. Frases completas, voz clara e pessoas enquadradas.",
            min_pause_ms=1100, pad_before_ms=200, pad_after_ms=320, merge_gap_ms=400, zoom_scale=1.06,
            zoom_every_ms=25000, zoom_len_ms=4000, caption_style="podcast", denoise=True, lufs=-16.0,
            weights=dict(gancho=1.2, fala=1.3, energia=0.5, movimento=0.0, cenas=0.0, final=1.4, inicio=1.3)),
