@@ -46,7 +46,7 @@ def main(stage: Path):
                     shutil.copy2(p, lic / f"{d.name}-{n}-{f.name}{'' if '.' in f.name else '.txt'}")
         print(f"{d.name} {d.version}: {n} arquivo(s) de licença")
     icon(stage / "autocut.ico")
-    (stage / "version.txt").write_text(f"""VSVersionInfo(ffi=FixedFileInfo(filevers=(0,1,0,0), prodvers=(0,1,0,0), mask=0x3f, flags=0x2, OS=0x40004,
+    (stage / "version.txt").write_text(f"""VSVersionInfo(ffi=FixedFileInfo(filevers=(0,1,1,0), prodvers=(0,1,1,0), mask=0x3f, flags=0x2, OS=0x40004,
 fileType=0x1, subtype=0x0, date=(0,0)), kids=[StringFileInfo([StringTable('041604B0', [StringStruct('CompanyName','AvinCut IA'),
 StringStruct('FileDescription','{APP_NAME}'), StringStruct('FileVersion','{__version__}'), StringStruct('ProductName','{APP_NAME}'),
 StringStruct('ProductVersion','{__version__}'), StringStruct('LegalCopyright','AvinCut IA')])]),

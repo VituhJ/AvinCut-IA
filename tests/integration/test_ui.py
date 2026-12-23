@@ -169,3 +169,25 @@ def test_crash_recovery(app, fx, tmp_path):
     pr = project_store.load(s[0][2])
     assert pr.name == "Queda" and pr.media.width == 640
     database.close_session(s[0][0])
+
+def test_update_button_retries_and_opens_release_download(win, monkeypatch):
+    from autocut.services import updates
+    from autocut.ui.windows.start_page import QDesktopServices
+
+    def offline():
+        raise OSError("offline")
+
+    button = win.start.update_button
+    monkeypatch.setattr(updates, "check", offline)
+    button.click()
+    until(button.isEnabled)
+    assert "Não foi possível" in win.start.version_label.text()
+    url = updates.RELEASES + "/download/v0.9.0/AvinCut-IA-0.9.0-Setup.exe"
+    monkeypatch.setattr(updates, "check", lambda: ("0.9.0", url))
+    button.click()
+    until(button.isEnabled)
+    assert button.text() == "Atualizar para 0.9.0"
+    opened = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda u: opened.append(u.toString()) or True)
+    button.click()
+    assert opened == [url]

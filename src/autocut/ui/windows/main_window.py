@@ -16,7 +16,7 @@ from ...domain.presets import EditSettings
 from ...domain.project import Project
 from ...errors import AutocutError
 from ...infrastructure import database
-from ...services import cache, media_prepare, model_manager, project_store, vad_service
+from ...services import updates, cache, media_prepare, model_manager, project_store, vad_service
 from ...services.audio_processing import master_gain
 from ...services.media_probe import probe
 from ...services.preview_engine import identity_plan
@@ -76,6 +76,7 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.setCentralWidget(self.stack)
         self.start = StartPage()
+        self.start.check_updates.connect(self.check_updates)
         self.start.new.connect(self.new_project)
         self.start.open.connect(self.open_project)
         self.start.open_path.connect(self.open_path)
@@ -291,6 +292,11 @@ class MainWindow(QMainWindow):
         self.project, self.path, self.dirty = None, None, False
         self.undo_stack.clear()
         self.redo_stack.clear()
+
+    def check_updates(self):
+        if self.start.update_button.isEnabled():
+            self.start.check_started()
+            self.bridge.run(updates.check, self.start.check_finished)
 
     def go_home(self):
         if self._confirm_leave():

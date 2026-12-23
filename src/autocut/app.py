@@ -48,6 +48,7 @@ def main() -> int:
         QTimer.singleShot(0, lambda: w.open_path(args[0]) if args[0].endswith(".autocut") else w.import_video(args[0]))
     else:
         QTimer.singleShot(100, w.recover)
+    QTimer.singleShot(1200, w.check_updates)
     log.info("início %s", __version__)
     code = app.exec()
     cache.enforce_limit(database.get_setting("cache_gb", 20))

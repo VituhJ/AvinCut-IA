@@ -1,18 +1,18 @@
 ![AvinCut IA](assets/avincut-ia.png)
 
-# AvinCut IA 0.1.0-beta
+# AvinCut IA 0.1.1-beta
 
 Editor automático de vídeos para Windows 10/11 x64. Você importa um vídeo, escolhe um estilo e clica em **Editar automaticamente**. O app corta pausas, escolhe trechos para Shorts, cria legendas, aplica zoom e enquadramento, ajusta o som e exporta em MP4. Tudo pode ser corrigido na timeline antes de exportar.
 
 O processamento acontece no seu computador: nenhum vídeo, áudio ou transcrição é enviado. Não há conta, assinatura nem telemetria.
 
 ## Instalar
-Gere o instalador com o comando da seção **Desenvolver** abaixo. O executável em `dist/` é um artefato local e não faz parte do repositório.
+Baixe o instalador e o arquivo de conferência na [página de versões](https://github.com/VituhJ/AvinCut-IA/releases) ou gere o pacote pela seção **Desenvolver**.
 
-1. Abra `dist\AvinCut-IA-0.1.0-beta-Setup.exe`. Não precisa de administrador.
+1. Abra `dist\AvinCut-IA-0.1.1-beta-Setup.exe`. Não precisa de administrador.
 2. O instalador **não tem assinatura digital**, então o Windows pode avisar sobre editor desconhecido. Antes de abrir, compare o SHA-256 com o do arquivo `.sha256`:
    ```powershell
-   Get-FileHash .\dist\AvinCut-IA-0.1.0-beta-Setup.exe
+   Get-FileHash .\dist\AvinCut-IA-0.1.1-beta-Setup.exe
    ```
    Se for diferente, não instale. Não é preciso desativar o antivírus.
 3. Na primeira edição o app oferece baixar o modelo de transcrição e mostra o tamanho. Só baixa se você aceitar, e confere cada arquivo por SHA-256. Depois disso a edição funciona sem internet.
@@ -29,6 +29,12 @@ Com 8 GB de RAM, prefira o modelo Leve em vídeos longos: 21 minutos com o model
 Sem modelo o app ainda edita, mas sem legendas e com escolha de trechos menos precisa.
 
 **Remover:** Configurações do Windows → Aplicativos → AvinCut IA. O desinstalador pergunta se deve apagar também modelos, cache e preferências (`%LOCALAPPDATA%\AutoCutAIStudio`). Vídeos, projetos e exportações nunca são apagados.
+
+## Atualizar
+
+Ao abrir o aplicativo, a tela inicial consulta as versões públicas do GitHub. Você também pode clicar em **Verificar atualizações**. Quando houver um instalador mais recente, **Atualizar para…** abre o download no navegador. Salve seu projeto e execute o instalador quando quiser concluir a atualização.
+
+Para disponibilizar uma nova versão, publique uma release com a tag `v<VERSÃO>` e os arquivos `AvinCut-IA-<VERSÃO>-Setup.exe` e `.exe.sha256` gerados pelo build.
 
 ## Usar
 1. **Importar:** botão ou arrastar e soltar (MP4, MOV, MKV, WebM, AVI e outros que o FFmpeg lê).

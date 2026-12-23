@@ -256,7 +256,7 @@ class PreferencesDialog(Dialog):
         self.lay.addLayout(r)
         self.lay.addWidget(line())
         self.lay.addWidget(label(f"{APP_NAME} {__version__}. Tudo é processado neste computador, sem envio de vídeos, áudios, textos ou estatísticas. "
-                                 "A internet só é usada quando você baixa um modelo.", "dim", True))
+                                 "A internet é usada para baixar modelos e consultar atualizações no GitHub.", "dim", True))
         self.buttons(button("Licenças", lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(paths.resource_root() / "THIRD_PARTY_NOTICES.txt")))),
                      button("Fechar", self.accept, True))
         self._size()

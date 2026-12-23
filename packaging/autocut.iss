@@ -1,13 +1,13 @@
 ; Instalador por usuário (sem administrador). Compilado por scripts/build_windows.ps1.
 #define AppName "AvinCut IA"
-#define AppVer "0.1.0-beta"
+#define AppVer "0.1.1-beta"
 [Setup]
 AppId={{7E0C6B1B-6C0B-4B0E-9C55-2B9F5B3D1A40}
 AppName={#AppName}
 AppVersion={#AppVer}
 AppVerName={#AppName} {#AppVer}
 AppPublisher=AvinCut IA
-VersionInfoVersion=0.1.0.0
+VersionInfoVersion=0.1.1.0
 DefaultDirName={autopf}\AvinCut IA
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes

@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QVBoxLayout, QWidget
 
 from ... import APP_NAME, __version__
@@ -15,6 +16,7 @@ class StartPage(QWidget):
     open = Signal()
     open_path = Signal(str)
     prefs = Signal()
+    check_updates = Signal()
 
     def __init__(self):
         super().__init__()
@@ -46,7 +48,11 @@ class StartPage(QWidget):
         self.model = label("", "", True)
         l.addWidget(self.model)
         l.addWidget(label("Seus vídeos são processados neste computador e nunca são enviados.", "dim", True))
-        l.addWidget(label(f"Versão {__version__}", "dim"))
+        self.version_label = label(f"Versão {__version__}", "dim", True)
+        l.addWidget(self.version_label)
+        self.update_url = ""
+        self.update_button = button("Verificar atualizações", self._update_clicked)
+        l.addWidget(self.update_button)
         outer.addWidget(left)
         right = QVBoxLayout()
         right.setContentsMargins(40, 48, 40, 28)
@@ -61,6 +67,32 @@ class StartPage(QWidget):
         right.addWidget(self.list, 1)
         outer.addLayout(right, 1)
         self.refresh()
+
+    def _update_clicked(self):
+        if self.update_url:
+            if QDesktopServices.openUrl(QUrl(self.update_url)):
+                self.version_label.setText("Abra o instalador baixado para concluir a atualização.")
+            else:
+                self.version_label.setText("Não foi possível abrir o navegador. Tente novamente.")
+        else:
+            self.check_updates.emit()
+
+    def check_started(self):
+        self.update_button.setEnabled(False)
+        self.update_button.setText("Verificando atualizações…")
+
+    def check_finished(self, release, error):
+        self.update_button.setEnabled(True)
+        self.update_button.setText("Verificar atualizações")
+        if error:
+            message = "Não foi possível consultar o GitHub."
+        elif release:
+            version, self.update_url = release
+            self.update_button.setText(f"Atualizar para {version}")
+            message = "Nova versão disponível."
+        else:
+            message = "Você está na versão mais recente."
+        self.version_label.setText(f"Versão {__version__} · {message}")
 
     def refresh(self):
         k = model_manager.best_installed(database.get_setting("model", "small"))

@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avincut-ia"
-version = "0.1.0b0"
+version = "0.1.1b0"
 description = "AvinCut IA: editor automático de vídeos para Windows, com processamento 100% local"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "PySide6-Essentials==6.12.1",
   "PySide6-Addons==6.12.1",
+  "packaging",
   "numpy==2.5.5",
   "opencv-python-headless==5.1.0.95",
   "onnxruntime==1.32.0",
